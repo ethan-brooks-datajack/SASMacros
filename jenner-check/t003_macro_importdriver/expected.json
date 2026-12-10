@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-10T06:52:20.905581Z",
+  "_captured_run_id": "r_2deabcbdec334a128afb2102d7cd8345",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "./xlsdemo/budget.xlsx"
+  ],
+  "log_does_not_contain": [
+    "ERROR: Directory ./XLSDEMO", "ERROR 180-322", "ERROR 22-322",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

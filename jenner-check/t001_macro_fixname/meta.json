@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_macro_fixname",
+  "source_file": "Macros_ImportingExternalFiles.sas",
+  "source_blob_sha": "000a77b56d6dbeb9a461cd134dbac06418feb65e",
+  "source_commit": "f6de625f63a83f7898ba8676d07647644663a182",
+  "notes": "Their fixname macro, verbatim, called on the three examples from their own comment block."
+}

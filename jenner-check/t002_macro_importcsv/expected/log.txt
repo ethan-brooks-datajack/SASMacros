@@ -1,0 +1,54 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          %macro fixname(badname);
+5             %if %datatyp(%qsubstr(&badname,1,1))=NUMERIC
+6                %then %let badname=_&badname;
+7             %let badname=%sysfunc(compress(
+8          	%sysfunc(translate(&badname,_,%str( ))),,kn));
+9             %if %length(&badname)>32
+10               %then %substr(&badname,1,32);
+11            %else &badname;
+12         %mend fixname;
+13
+14         %macro importcsv(file);
+15            options nonotes nosource;
+16            proc import
+17               datafile="%superq(file)"
+18               out=%fixname(%scan(&file,-2,/.\)) replace
+19               dbms=csv;
+20            run;
+21            options notes source;
+22         %mend importcsv;
+23         /* sample file for the macro to read */
+24         filename sample "./2024 sales.csv";
+NOTE: Fileref SAMPLE assigned to ./2024 sales.csv.
+25         data _null_;
+26           file sample;
+27           put 'region,units,price';
+28           put 'North,10,2.5';
+29           put 'South,7,3.1';
+30           put 'East,12,2.9';
+31           put 'West,5,3.4';
+32         run;
+NOTE: Writing to fileref sample (/tmp/work/r_af3e0c5e7f9f46a7a38165e6ae6bf329/2024 sales.csv)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33
+34         %importcsv(./2024 sales.csv)
+4 rows created in WORK._2024_SALES from ./2024 sales.csv.
+35
+36         proc print data=_2024_sales;
+37         run;
+
+NOTE: There were 4 observations read from the data set WORK._2024_SALES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

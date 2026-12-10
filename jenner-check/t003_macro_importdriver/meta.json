@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_macro_importdriver",
+  "source_file": "Macros_ImportingExternalFiles.sas",
+  "source_blob_sha": "000a77b56d6dbeb9a461cd134dbac06418feb65e",
+  "source_commit": "f6de625f63a83f7898ba8676d07647644663a182",
+  "notes": "Their findxls and importdriver macros, verbatim, pointed at a small stand-in folder holding one .xlsx and one .txt."
+}

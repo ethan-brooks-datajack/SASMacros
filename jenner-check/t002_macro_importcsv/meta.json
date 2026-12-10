@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_macro_importcsv",
+  "source_file": "Macros_ImportingExternalFiles.sas",
+  "source_blob_sha": "000a77b56d6dbeb9a461cd134dbac06418feb65e",
+  "source_commit": "f6de625f63a83f7898ba8676d07647644663a182",
+  "notes": "Their fixname and importcsv macros, verbatim, importing a small CSV written by a data step (name has a leading digit and a space)."
+}

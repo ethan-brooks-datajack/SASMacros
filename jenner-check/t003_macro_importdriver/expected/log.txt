@@ -1,0 +1,64 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          %macro findxls(dir) / minoperator;
+5             %local fileref rc did n memname didc;
+6             %let rc=%sysfunc(filename(fileref,&dir));
+7             %let did=%sysfunc(dopen(&fileref));
+8             %if &did=0 %then %do;
+9                %put ERROR: Directory %upcase(&dir) does not exist.;
+10               %return;
+11            %end;
+12            %do n=1 %to %sysfunc(dnum(&did));
+13               %let memname=%sysfunc(dread(&did,&n));
+14               %if %upcase(%scan(&memname,-1,.)) in XLS XLSX %then
+15                  %put &dir/&memname;
+16               %else %if %scan(&memname,2,.)= %then
+17                  %findxls(&dir/&memname);
+18            %end;
+19            %let didc=%sysfunc(dclose(&did));
+20            %let rc=%sysfunc(filename(fileref));
+21         %mend findxls;
+22
+23         %macro importdriver(type=, dir=.);
+24           %local rc did didc;
+25           %let rc=%sysfunc(filename(fileref, &dir));
+26           %let did=%sysfunc(dopen(&fileref));
+27           %let didc=%sysfunc(dclose(&did));
+28           %let rc=%sysfunc(filename(fileref));
+29           %if &did=0 %then %do;
+30             %put ERROR: Directory %upcase(&dir) does not exist.;
+31             %return;
+32           %end;
+33           %let type=%upcase(&type);
+34           %if       &type=CSV %then %findcsv(&dir);
+35           %else %if &type=XLS %then %findxls(&dir);
+36           %else %do;
+37             %put ERROR: Valid Types are: CSV, XLS.;
+38             %put ERROR- XLS includes XLS and XLSX.;
+39           %end;
+40         %mend importdriver;
+41         /* stand-in folder holding the workbooks the macro looks for */
+42         options dlcreatedir;
+43         libname demo "./xlsdemo";
+NOTE: Library DEMO was created.
+NOTE: Library DEMO assigned path=./xlsdemo.
+44         filename wb1 "./xlsdemo/budget.xlsx";
+NOTE: Fileref WB1 assigned to ./xlsdemo/budget.xlsx.
+45         filename wb2 "./xlsdemo/notes.txt";
+NOTE: Fileref WB2 assigned to ./xlsdemo/notes.txt.
+46         data _null_;
+47           file wb1; put 'x';
+48           file wb2; put 'y';
+49         run;
+NOTE: Writing to fileref wb2 (/tmp/work/r_2deabcbdec334a128afb2102d7cd8345/xlsdemo/notes.txt)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+50
+51         %importdriver(type=xls, dir=./xlsdemo)
+./xlsdemo/budget.xlsx

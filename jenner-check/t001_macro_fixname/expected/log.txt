@@ -1,0 +1,20 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          %macro fixname(badname);
+5             %if %datatyp(%qsubstr(&badname,1,1))=NUMERIC
+6                %then %let badname=_&badname;
+7             %let badname=%sysfunc(compress(
+8          	%sysfunc(translate(&badname,_,%str( ))),,kn));
+9             %if %length(&badname)>32
+10               %then %substr(&badname,1,32);
+11            %else &badname;
+12         %mend fixname;
+13
+14         %put NOTE1: [%fixname(bad name #1)];
+15         %put NOTE2: [%fixname(123Bad na!@#$*-%^me)];
+16         %put NOTE3: [%fixname(1234456890-234589-24589-234589-89-234589-234)];
+NOTE1: [bad_name_1]
+NOTE2: [_123Bad_name]
+NOTE3: [_1234456890234589245892345898923]

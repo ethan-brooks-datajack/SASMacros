@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-10T06:52:20.904893Z",
+  "_captured_run_id": "r_af3e0c5e7f9f46a7a38165e6ae6bf329",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "4 rows created in WORK._2024_SALES from ./2024 sales.csv."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
